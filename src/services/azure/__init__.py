@@ -1,0 +1,3 @@
+"""
+Azure resource management services
+"""

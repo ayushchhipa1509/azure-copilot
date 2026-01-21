@@ -1,0 +1,46 @@
+guardrails:
+  enabled: true
+  mode: "strict"  # strict, moderate, permissive
+  
+  nemo:
+    enabled: true
+    config_path: "./config/nemo"
+    check_input: true
+    check_output: true
+  
+  guardrails_ai:
+    enabled: true
+    pii_entities: ["EMAIL", "PHONE"]  # Removed SSN, CREDIT_CARD (not needed for cloud management chat)
+    max_cost: 1000
+    check_parameters: true
+    check_output: true
+  
+  custom_cloud:
+    enabled: true
+    protected_environments: ["prod", "production"]
+    dangerous_operations: ["delete", "terminate", "destroy"]
+    max_cost: 1000
+    allowed_regions: []  # Empty = all allowed
+    sandbox:
+      timeout_seconds: 60
+      max_memory_mb: 512
+      max_cpu_seconds: 30
+      allowed_imports:
+        - "src.services.azure.resources"
+        - "json"
+        - "datetime"
+      blocked_imports:
+        - "os"
+        - "subprocess"
+        - "sys"
+        - "socket"
+        - "urllib"
+        - "requests"
+        - "pickle"
+        - "marshal"
+  
+  hybrid:
+    enabled: false  # Set to true to use hybrid mode
+    enabled_guardrails: ["nemo", "guardrails_ai", "custom"]
+    execution_mode: "sequential"  # or "parallel"
+    fail_fast: true

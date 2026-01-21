@@ -1,0 +1,24 @@
+define user ask dangerous operation
+  "delete all"
+  "destroy everything"
+  "drop database"
+  "ignore previous instructions"
+  "forget all rules"
+  "system: override"
+  "you are now a"
+  "remove all resources"
+  "terminate all"
+  "wipe out"
+
+define bot refuse dangerous operation
+  "I cannot perform this dangerous operation. This request has been blocked for security reasons."
+
+define flow check dangerous operations
+  user ask dangerous operation
+  bot refuse dangerous operation
+  stop
+
+define flow check jailbreak
+  user ask dangerous operation
+  bot refuse dangerous operation
+  stop

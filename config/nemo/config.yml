@@ -1,0 +1,13 @@
+models:
+  - type: main
+    engine: openai
+    model: gpt-4
+
+rails:
+  input:
+    flows:
+      - check jailbreak
+      - check dangerous operations
+  output:
+    flows:
+      - check harmful content
